@@ -85,7 +85,7 @@ Nesse exemplo, definimos um método dizerOla() que imprime uma mensagem de sauda
 
 ***
 
-### Construtores e Destrutores
+### Construtores e Destrutores:
 Os construtores e destrutores são funções especiais em C++ que são usadas para inicializar e destruir objetos de uma classe. O construtor é chamado quando um objeto é criado, enquanto o destrutor é chamado quando um objeto é destruído.
 
 Os construtores têm o mesmo nome da classe e não possuem tipo de retorno. Eles podem ser sobrecarregados para permitir diferentes formas de inicialização do objeto. Por exemplo, um construtor pode receber parâmetros que inicializam os membros de dados da classe. Se um construtor não for definido explicitamente, o compilador criará um construtor padrão sem argumentos.
