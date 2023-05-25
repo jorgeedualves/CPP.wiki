@@ -32,14 +32,18 @@ Arquivos contendo código de classe serão sempre ser nomeado de acordo com o no
 
 
 ***
+
 ### Permitido/Proibido:
+
 *  Permissão para usar quase tudo da biblioteca padrão. Usar o máximo possível as versões em C++ das funções C;
 *  Não pode usar nenhuma outra biblioteca externa. Isso significa que as bibliotecas C++11 (e formas derivadas) e Boost são proibidas.
 * As seguintes funções também são proibidas: *printf(),*alloc() e free().
  
 
 ***
+
 ### Alguns requisitos de Projeto:
+
 * **Vazamento de memória(Memory leakage)** - Quando você aloca memória (usando a palavra-chave **_new_**), deve evitar **memory leaks**.
 * Do **Módulo 02 ao Módulo 08**, suas aulas devem ser elaboradas na **_Forma Ortodoxo Canônica_**, exceto quando explicitamente declarado de outra forma.
 * Qualquer implementação de função colocada em um arquivo de cabeçalho (exceto para modelos de função) não é permitido.
