@@ -47,4 +47,4 @@ Arquivos contendo código de classe serão sempre ser nomeado de acordo com o no
 * **Vazamento de memória(Memory leakage)** - Quando você aloca memória (usando a palavra-chave **_new_**), deve evitar **memory leaks**.
 * Do **Módulo 02 ao Módulo 08**, suas aulas devem ser elaboradas na **_Forma Ortodoxo Canônica_**, exceto quando explicitamente declarado de outra forma.
 * Qualquer implementação de função colocada em um arquivo de cabeçalho (exceto para modelos de função) não é permitido.
-* Cabeçalhos devem ter a capacidade de serem usado independentemente.eles devem incluir todas as dependências de que precisam. Para evitar o problema de inclusão dupla adicione **guardas de inclusão**.
+* Cabeçalhos devem ter a capacidade de serem usado independentemente.eles devem incluir todas as dependências de que precisam. Para evitar o problema de inclusão dupla adicione **[guardas de inclusão](https://github.com/jorgeedualves/CPP/wiki/03:-Modulo-00#guardas-de-inclus%C3%A3o)**.
