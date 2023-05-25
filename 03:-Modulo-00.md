@@ -1,1 +1,163 @@
-Modulo 00
+## Modulo 00
+
+**Projeto: [Modulo 00](https://github.com/jorgeedualves/CPP/tree/main/Modulo_00)**
+
+### Classe:
+  Classes são a criação de tipo personalizados de dados, ou seja, são tipo de dados criados pelo o programador que terá a representação concreta de um conceito. Assim como os tipo primitivo float que representam números reais, int representam números inteiros, o tipo de dados criado a partir de classes representarão objetos da vida real.
+Aqui está um exemplo de classe em C++:
+
+```c++
+class Pessoa {
+private:
+    string nome;
+    int idade;
+public:
+    Pessoa(string n, int i) {
+        nome = n;
+        idade = i;
+    }
+    void setNome(string n) {
+        nome = n;
+    }
+    string getNome() {
+        return nome;
+    }
+    void setIdade(int i) {
+        idade = i;
+    }
+    int getIdade() {
+        return idade;
+    }
+};
+```
+
+Neste exemplo, a classe `Pessoa` tem dois membros privados, `nome` e `idade`, que armazenam informações sobre uma pessoa. A classe tem um construtor que inicializa os membros `nome` e `idade` com os valores passados como argumentos. A classe também tem quatro métodos públicos: `setNome` e `getNome` para manipular o nome da pessoa, e `setIdade` e `getIdade` para manipular a idade da pessoa. Esses métodos permitem que o programador acesse e manipule os membros privados da classe de forma controlada.
+
+Para criar um objeto da classe `Pessoa`, o programador pode usar o seguinte código:
+```c++
+Pessoa p("João", 25);
+```
+Isso cria um objeto `p` do tipo `Pessoa` com o nome "João" e idade 25.
+
+
+### Atributos e Métodos
+ Uma classe pode ter **atributos** (também chamados de membros de dados) e **métodos** (também chamados de membros de função).
+ 
+Os atributos são variáveis que pertencem a um objeto específico criado a partir da classe. Eles podem ser acessados usando o operador de ponto (.) ou o operador de seta (->). Por exemplo, se tivermos uma classe Pessoa com um atributo nome, podemos criar um objeto pessoa e definir o valor do atributo nome usando o seguinte código:
+```c++
+class Pessoa {
+public:
+    string nome;
+};
+
+int main() {
+    Pessoa pessoa;
+    pessoa.nome = "João";
+    return 0;
+}
+```
+Nesse exemplo, criamos um objeto `pessoa` da classe `Pessoa` e definimos o valor do atributo `nome` como "João" usando o operador de ponto (.) para acessá-lo.
+
+Os métodos são funções que pertencem a um objeto específico criado a partir da classe. Eles podem ser acessados usando o operador de ponto (.) ou o operador de seta (->). Os métodos geralmente são usados para executar ações em um objeto ou retornar um valor com base nos atributos do objeto. Por exemplo, se tivermos a mesma classe `Pessoa` com um método `dizerOla()`, podemos chamar esse método para o objeto `pessoa` que criamos anteriormente usando o seguinte código:
+
+```c++
+class Pessoa {
+public:
+    string nome;
+
+    void dizerOla() {
+        cout << "Olá, meu nome é " << nome << endl;
+    }
+};
+
+int main() {
+    Pessoa pessoa;
+    pessoa.nome = "João";
+    pessoa.dizerOla();
+    return 0;
+}
+```
+Nesse exemplo, definimos um método dizerOla() que imprime uma mensagem de saudação com o nome da pessoa. Em seguida, criamos um objeto pessoa da classe Pessoa, definimos o valor do atributo nome como "João" e chamamos o método dizerOla() para imprimir a mensagem de saudação.
+
+### Construtores e Destrutores
+Os construtores e destrutores são funções especiais em C++ que são usadas para inicializar e destruir objetos de uma classe. O construtor é chamado quando um objeto é criado, enquanto o destrutor é chamado quando um objeto é destruído.
+
+Os construtores têm o mesmo nome da classe e não possuem tipo de retorno. Eles podem ser sobrecarregados para permitir diferentes formas de inicialização do objeto. Por exemplo, um construtor pode receber parâmetros que inicializam os membros de dados da classe. Se um construtor não for definido explicitamente, o compilador criará um construtor padrão sem argumentos.
+
+O destrutor também tem o mesmo nome da classe, mas é precedido por um til (~). O destrutor não recebe argumentos e é usado para liberar recursos alocados pelo objeto durante sua vida útil. Por exemplo, o destrutor pode desalocar a memória alocada dinamicamente ou fechar arquivos abertos pelo objeto.
+```c++
+class Carro {
+  private:
+    string marca;
+    string modelo;
+    int ano;
+
+  public:
+    Carro() { // construtor padrão
+      marca = "";
+      modelo = "";
+      ano = 0;
+    }
+
+    ~Carro() { // destrutor
+      // código para liberar recursos alocados pelo objeto
+      return;
+    }
+};
+```
+### Get e Set
+Em C++, é comum usar métodos get e set em classes para acessar e modificar atributos privados. Esses métodos são geralmente definidos como funções públicas dentro da classe, e permitem que o programador acesse e manipule os atributos da classe de forma controlada.
+
+Um exemplo de classe com métodos get e set em C++ seria:
+```c++
+#include <iostream>
+#include <string>
+
+class Pessoa {
+private:
+    std::string nome;
+    int idade;
+public:
+    Pessoa(std::string n, int i) {
+        nome = n;
+        idade = i;
+    }
+    std::string getNome() {
+        return nome;
+    }
+    void setNome(std::string n) {
+        nome = n;
+    }
+    int getIdade() {
+        return idade;
+    }
+    void setIdade(int i) {
+        idade = i;
+    }
+};
+
+int main() {
+    Pessoa p("João", 25);
+    std::cout << "Nome: " << p.getNome() << std::endl;
+    std::cout << "Idade: " << p.getIdade() << std::endl;
+    p.setNome("José");
+    p.setIdade(30);
+    std::cout << "Novo nome: " << p.getNome() << std::endl;
+    std::cout << "Nova idade: " << p.getIdade() << std::endl;
+    return 0;
+}
+```
+Nesse exemplo, temos a classe `Pessoa`, que tem dois atributos privados, `nome` e `idade`. A classe tem um construtor que inicializa os atributos com os valores passados como argumentos.
+
+A classe também tem quatro métodos públicos: `getNome` e `getIdade` para acessar os atributos `nome` e `idade`, e `setNome` e `setIdade` para modificar os atributos. Esses métodos permitem que o programador acesse e manipule os atributos privados da classe de forma controlada.
+
+No `main`, criamos um objeto `p` do tipo `Pessoa`, com o nome "João" e idade 25. Em seguida, usamos os métodos `getNome` e `getIdade` para acessar os valores dos atributos, e os métodos `setNome` e `setIdade` para modificar os valores dos atributos.
+
+Ao executar o programa, a saída será:
+```c++
+Nome: João
+Idade: 25
+Novo nome: José
+Nova idade: 30
+```
+Isso mostra que os métodos get e set funcionaram corretamente, permitindo que o programador acesse e modifique os atributos privados da classe de forma controlada.
