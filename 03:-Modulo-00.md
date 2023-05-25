@@ -2,6 +2,23 @@
 
 **Projeto: [Modulo 00](https://github.com/jorgeedualves/CPP/tree/main/Modulo_00)**
 
+
+***
+### Guardas de inclusão: 
+Em C++, quando um arquivo de cabeçalho é incluído em vários arquivos de origem, pode ocorrer o problema da inclusão dupla, onde o mesmo arquivo de cabeçalho é incluído mais de uma vez em um mesmo arquivo de origem. Isso pode levar a erros de compilação devido à redefinição de definições, múltiplas definições de tipos e outras questões.
+
+Para evitar esse problema, são usados guardas de inclusão, que são diretivas de pré-processador (#ifndef, #define e #endif) que garantem que um arquivo de cabeçalho só seja incluído uma vez em um arquivo de origem. O uso dos guardas de inclusão garante que as definições de um arquivo de cabeçalho sejam processadas apenas uma vez, evitando problemas de duplicação.
+
+A recomendação dada no texto é que se evite o problema de inclusão dupla adicionando esses guardas de inclusão nos arquivos de cabeçalho.
+```c++
+#ifndef NOME_DO_ARQUIVO_H
+#define NOME_DO_ARQUIVO_H
+
+// Conteúdo do arquivo de cabeçalho
+
+#endif
+```
+
 ***
 
 ### Classe:
