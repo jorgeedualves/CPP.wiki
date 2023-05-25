@@ -40,7 +40,7 @@ Pessoa p("João", 25);
 Isso cria um objeto `p` do tipo `Pessoa` com o nome "João" e idade 25.
 
 
-### Atributos e Métodos
+### Atributos e Métodos:
  Uma classe pode ter **atributos** (também chamados de membros de dados) e **métodos** (também chamados de membros de função).
  
 Os atributos são variáveis que pertencem a um objeto específico criado a partir da classe. Eles podem ser acessados usando o operador de ponto (.) ou o operador de seta (->). Por exemplo, se tivermos uma classe Pessoa com um atributo nome, podemos criar um objeto pessoa e definir o valor do atributo nome usando o seguinte código:
@@ -161,3 +161,43 @@ Novo nome: José
 Nova idade: 30
 ```
 Isso mostra que os métodos get e set funcionaram corretamente, permitindo que o programador acesse e modifique os atributos privados da classe de forma controlada.
+
+### Operador this:
+O operador `this` em C++ é uma referência ao objeto atual. Ele pode ser usado dentro de uma classe para se referir aos seus próprios membros de dados e métodos. O `this` é um ponteiro implícito que aponta para o objeto atual.
+
+Por exemplo, considere a seguinte classe `Pessoa`:
+```c++
+class Pessoa {
+private:
+    std::string nome;
+    int idade;
+public:
+    Pessoa(std::string n, int i) {
+        this->nome = n;
+        this->idade = i;
+    }
+    std::string getNome() {
+        return this->nome;
+    }
+    void setNome(std::string n) {
+        this->nome = n;
+    }
+    int getIdade() {
+        return this->idade;
+    }
+    void setIdade(int i) {
+        this->idade = i;
+    }
+};
+```
+Neste exemplo, o operador `this` é usado para se referir aos membros de dados `nome` e `idade`. O construtor da classe `Pessoa` usa o `this` para inicializar os membros de dados com os valores passados como argumentos. Os métodos `getNome`, `setNome`, `getIdade` e `setIdade` usam o `this` para acessar e modificar os membros de dados.
+
+O uso do operador `this` é opcional em muitos casos, mas pode ser útil para evitar ambiguidades e tornar o código mais legível. Em geral, o `this` é usado para distinguir entre variáveis locais e membros de dados com o mesmo nome, ou para passar o objeto atual como um argumento para outro método.
+
+Por exemplo, o método `imprimir` da classe `Pessoa` pode ser definido como:
+```c++
+void imprimir() {
+    std::cout << "Nome: " << this->nome << ", Idade: " << this->idade << std::endl;
+}
+```
+Neste exemplo, o this é usado para passar o objeto atual como um argumento para o std::cout, permitindo que o método imprimir acesse os membros de dados nome e idade do objeto atual.
