@@ -2,6 +2,8 @@
 
 **Projeto: [Modulo 00](https://github.com/jorgeedualves/CPP/tree/main/Modulo_00)**
 
+***
+
 ### Classe:
   Classes são a criação de tipo personalizados de dados, ou seja, são tipo de dados criados pelo o programador que terá a representação concreta de um conceito. Assim como os tipo primitivo float que representam números reais, int representam números inteiros, o tipo de dados criado a partir de classes representarão objetos da vida real.
 Aqui está um exemplo de classe em C++:
@@ -39,6 +41,8 @@ Pessoa p("João", 25);
 ```
 Isso cria um objeto `p` do tipo `Pessoa` com o nome "João" e idade 25.
 
+
+***
 
 ### Atributos e Métodos:
  Uma classe pode ter **atributos** (também chamados de membros de dados) e **métodos** (também chamados de membros de função).
@@ -79,6 +83,8 @@ int main() {
 ```
 Nesse exemplo, definimos um método dizerOla() que imprime uma mensagem de saudação com o nome da pessoa. Em seguida, criamos um objeto pessoa da classe Pessoa, definimos o valor do atributo nome como "João" e chamamos o método dizerOla() para imprimir a mensagem de saudação.
 
+***
+
 ### Construtores e Destrutores
 Os construtores e destrutores são funções especiais em C++ que são usadas para inicializar e destruir objetos de uma classe. O construtor é chamado quando um objeto é criado, enquanto o destrutor é chamado quando um objeto é destruído.
 
@@ -105,7 +111,46 @@ class Carro {
     }
 };
 ```
-### Get e Set
+
+***
+
+### Operador de Escopo:
+Em C++, o operador de escopo `::` é usado para acessar elementos dentro de um escopo específico, como classes, namespaces e membros estáticos. Normalmente, o operador de escopo é usado em conjunto com o conceito de namespaces para evitar conflitos de nome e fornecer uma organização hierárquica para as entidades do programa.
+
+No entanto, se você desejar usar o operador de escopo `::` no lugar de um namespace, pode fazer isso definindo as entidades diretamente no escopo global. Aqui está um exemplo para ilustrar isso:
+
+Exemplo com classes:
+```c++
+#include <iostream>
+
+class MinhaClasse {
+public:
+    static void FuncaoEstatica() {
+        std::cout << "Função estática da classe MinhaClasse" << std::endl;
+    }
+};
+
+int main() {
+    MinhaClasse::FuncaoEstatica();  // Acesso à função estática usando o operador de escopo ::
+    return 0;
+}
+```
+Nesse exemplo, temos a classe `MinhaClasse`, que possui uma função estática chamada `FuncaoEstatica()`. Podemos acessar essa função estática diretamente usando o operador de escopo `::` com o nome da classe.
+
+**Exemplo com biblioteca padrão:**
+```c++
+#include <iostream>
+
+int main() {
+    int numero = std::abs(-5);  // Uso da função abs() da biblioteca padrão usando o operador de escopo ::
+    std::cout << "Valor absoluto de -5: " << numero << std::endl;
+    return 0;
+}
+```
+
+***
+
+### Get e Set:
 Em C++, é comum usar métodos get e set em classes para acessar e modificar atributos privados. Esses métodos são geralmente definidos como funções públicas dentro da classe, e permitem que o programador acesse e manipule os atributos da classe de forma controlada.
 
 Um exemplo de classe com métodos get e set em C++ seria:
@@ -161,6 +206,8 @@ Novo nome: José
 Nova idade: 30
 ```
 Isso mostra que os métodos get e set funcionaram corretamente, permitindo que o programador acesse e modifique os atributos privados da classe de forma controlada.
+
+***
 
 ### Operador this:
 O operador `this` em C++ é uma referência ao objeto atual. Ele pode ser usado dentro de uma classe para se referir aos seus próprios membros de dados e métodos. O `this` é um ponteiro implícito que aponta para o objeto atual.
