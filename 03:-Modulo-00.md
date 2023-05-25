@@ -4,7 +4,7 @@
 
 
 ***
-### Guardas de inclusão: 
+### Guardas de Inclusão: 
 Em C++, quando um arquivo de cabeçalho é incluído em vários arquivos de origem, pode ocorrer o problema da inclusão dupla, onde o mesmo arquivo de cabeçalho é incluído mais de uma vez em um mesmo arquivo de origem. Isso pode levar a erros de compilação devido à redefinição de definições, múltiplas definições de tipos e outras questões.
 
 Para evitar esse problema, são usados guardas de inclusão, que são diretivas de pré-processador (#ifndef, #define e #endif) que garantem que um arquivo de cabeçalho só seja incluído uma vez em um arquivo de origem. O uso dos guardas de inclusão garante que as definições de um arquivo de cabeçalho sejam processadas apenas uma vez, evitando problemas de duplicação.
@@ -15,6 +15,32 @@ A recomendação dada no texto é que se evite o problema de inclusão dupla adi
 #define NOME_DO_ARQUIVO_H
 
 // Conteúdo do arquivo de cabeçalho
+
+#endif
+```
+
+***
+### Arquivo de Cabeçalho
+um arquivo que contém declarações de classes, funções, variáveis, constantes e outros elementos que serão utilizados em outros arquivos do programa. O arquivo de cabeçalho normalmente tem a extensão ".h" ou ".hpp" (mais comumente usado atualmente).
+
+Aqui está um exemplo simples de como um arquivo de cabeçalho em C++ pode ser estruturado:
+```c++
+#ifndef NOME_DO_ARQUIVO_H
+#define NOME_DO_ARQUIVO_H
+
+// Declaração de constantes
+const int TAMANHO_MAXIMO = 100;
+
+// Declaração de classes
+class MinhaClasse {
+public:
+    void Metodo1();
+    void Metodo2(int parametro);
+};
+
+// Declaração de funções
+void Funcao1();
+int Funcao2(double valor);
 
 #endif
 ```
