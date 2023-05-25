@@ -3,3 +3,13 @@ A linguagem de programação C++ é uma extensão da linguagem C, que adiciona r
 [Modulo 00](https://github.com/jorgeedualves/CPP/wiki/03:-Modulo-00)
 
 [Modulo 01](https://github.com/jorgeedualves/CPP/wiki/04:-Modulo-01)
+
+[Modulo 02](https://github.com/jorgeedualves/CPP/wiki/05:-Modulo-02)
+
+[Modulo 03](https://github.com/jorgeedualves/CPP/wiki/06:-Modulo-03)
+
+[Modulo 04](https://github.com/jorgeedualves/CPP/wiki/07:-Modulo-04)
+
+[Modulo 05](https://github.com/jorgeedualves/CPP/wiki/08:-Modulo-05)
+
+[Modulo 07](https://github.com/jorgeedualves/CPP/wiki/09:-Modulo-07)
