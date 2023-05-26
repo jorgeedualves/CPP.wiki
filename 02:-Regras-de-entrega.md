@@ -51,7 +51,7 @@ Arquivos contendo código de classe serão sempre ser nomeado de acordo com o no
  
 ***
 
- > **fsanitize**
+* **fsanitize**
    
 O fsanitize é uma opção disponível em alguns compiladores C++ que permite habilitar recursos de detecção de erros em tempo de execução. Esses recursos são projetados para ajudar a identificar e diagnosticar erros comuns em programas, como estouro de buffer, acesso inválido à memória, uso incorreto de ponteiros e outras situações que podem levar a comportamentos indefinidos.
 
@@ -77,7 +77,7 @@ O fsanitize é uma ferramenta útil para melhorar a segurança e confiabilidade 
 
 ***
 
- > **Valgrind**
+* **Valgrind**
 
 Valgrind é uma ferramenta poderosa usada para detectar erros de memória, vazamentos de memória e problemas de desempenho em programas C e C++. É uma ferramenta de depuração e profiling muito popular que é executada em tempo de execução e fornece informações detalhadas sobre o uso da memória pelo programa.
 
