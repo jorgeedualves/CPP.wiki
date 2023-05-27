@@ -1,1 +1,137 @@
-modulo 2
+## **Projeto: [Modulo 02](https://github.com/jorgeedualves/CPP/tree/main/Modulo_02)**
+
+### polimorfismo ad-hoc
+
+O polimorfismo ad-hoc, também conhecido como sobrecarga de função, é uma forma de polimorfismo em C++. Ele permite que você defina várias funções com o mesmo nome, mas com parâmetros diferentes, permitindo que você execute a função apropriada com base nos tipos dos argumentos passados para ela.
+
+A sobrecarga de função é uma técnica poderosa em C++ que permite que você crie várias versões de uma função com o mesmo nome, mas com comportamentos diferentes, dependendo dos tipos dos argumentos. Isso é útil quando você deseja realizar a mesma operação em diferentes tipos de dados.
+
+Aqui está um exemplo para ilustrar o polimorfismo ad-hoc em C++:
+
+```cpp
+#include <iostream>
+
+// Função sobrecarregada para somar dois inteiros
+int soma(int a, int b) {
+    return a + b;
+}
+
+// Função sobrecarregada para concatenar duas strings
+std::string soma(std::string a, std::string b) {
+    return a + b;
+}
+
+int main() {
+    int resultado1 = soma(3, 4);
+    std::string resultado2 = soma("Hello, ", "world!");
+
+    std::cout << "Resultado 1: " << resultado1 << std::endl;
+    std::cout << "Resultado 2: " << resultado2 << std::endl;
+
+    return 0;
+}
+```
+
+Neste exemplo, temos duas versões da função `soma`: uma que soma dois números inteiros e outra que concatena duas strings. Dependendo dos tipos dos argumentos passados, o compilador selecionará automaticamente a versão correta da função `soma` para executar.
+
+No `main()`, chamamos a função `soma` duas vezes: uma vez com dois inteiros e outra vez com duas strings. O compilador selecionará automaticamente a versão apropriada da função `soma` com base nos tipos dos argumentos, permitindo que realizemos operações diferentes com base nos tipos de dados.
+
+O polimorfismo ad-hoc é uma maneira flexível e conveniente de lidar com diferentes tipos de dados em C++, permitindo que você escreva código mais genérico e reutilizável.
+
+
+***
+### Sobrecarga de Operador
+
+A sobrecarga de operador em C++ permite que você forneça um significado especial aos operadores existentes da linguagem quando usados com tipos de dados personalizados. Isso significa que você pode definir o comportamento de operadores, como `+`, `-`, `*`, `/`, `==`, `<<`, entre outros, para trabalhar com seus próprios tipos de dados.
+
+A sobrecarga de operador em C++ é realizada por meio da definição de funções especiais chamadas funções de sobrecarga de operador. Essas funções têm nomes específicos e seguem uma sintaxe predefinida, permitindo que você especifique o comportamento desejado para um operador específico.
+
+Aqui estão alguns exemplos de sobrecarga de operador em C++:
+
+**1. Operador de adição (+):**
+
+```cpp
+class Vetor {
+public:
+    int x;
+    int y;
+    
+    Vetor operator+(const Vetor& other) const {
+        Vetor resultado;
+        resultado.x = this->x + other.x;
+        resultado.y = this->y + other.y;
+        return resultado;
+    }
+};
+
+int main() {
+    Vetor v1 {2, 3};
+    Vetor v2 {4, 5};
+    Vetor soma = v1 + v2;
+    return 0;
+}
+```
+
+Neste exemplo, sobrecarregamos o operador de adição (`+`) para a classe `Vetor`. Ao fazê-lo, podemos usar o operador de adição para somar dois objetos `Vetor`, onde a soma dos componentes `x` e `y` é realizada.
+
+**2. Operador de inserção (<<):**
+
+```cpp
+class Pessoa {
+private:
+    std::string nome;
+    int idade;
+    
+public:
+    Pessoa(const std::string& n, int i) : nome(n), idade(i) {}
+    
+    friend std::ostream& operator<<(std::ostream& os, const Pessoa& pessoa) {
+        os << "Nome: " << pessoa.nome << ", Idade: " << pessoa.idade;
+        return os;
+    }
+};
+
+int main() {
+    Pessoa pessoa("João", 30);
+    std::cout << pessoa << std::endl;
+    return 0;
+}
+```
+
+Neste exemplo, sobrecarregamos o operador de inserção (`<<`) para a classe `Pessoa`. Ao fazer isso, podemos usar o operador de inserção para imprimir informações sobre um objeto `Pessoa` diretamente em um fluxo de saída, como `std::cout`.
+
+Esses são apenas alguns exemplos de sobrecarga de operador em C++. A linguagem oferece suporte à sobrecarga de uma variedade de operadores, incluindo aritméticos, relacionais, de atribuição, de deslocamento, de incremento/decremento, entre outros.
+
+É importante observar que nem todos os operadores podem ser sobrecarregados em C++. Além disso, a sobrecarga de operador deve ser usada com cuidado e consistência, seguindo as melhores práticas e garantindo que o comportamento sobrecarregado seja intuitivo e consistente com o esperado pelo programador.
+
+
+***
+### Forma de Classe Canônica Ortodoxa
+A Forma de Classe Canônica Ortodoxa em C++98 refere-se à definição e implementação das operações de cópia e atribuição em uma classe de acordo com as práticas recomendadas na versão C++98 do padrão da linguagem. Nessa versão, existem três elementos principais a serem considerados:
+
+1. Construtor de Cópia: O construtor de cópia cria um novo objeto a partir de um objeto existente, copiando seus valores. É responsável por garantir que os recursos alocados sejam copiados corretamente. O construtor de cópia tem a seguinte assinatura:
+
+```cpp
+Classe(const Classe& other);
+```
+
+1. Operador de Atribuição: O operador de atribuição permite atribuir os valores de um objeto existente a outro objeto da mesma classe. É importante garantir que os recursos alocados sejam liberados corretamente antes da atribuição. O operador de atribuição tem a seguinte assinatura:
+
+```cpp
+Classe& operator=(const Classe& other);
+```
+
+1. Destrutor: O destrutor é responsável por liberar os recursos alocados pela classe antes que um objeto seja destruído. Ele tem a seguinte assinatura:
+
+```cpp
+~Classe();
+```
+
+Implementar esses três elementos permite que a classe seja utilizada de forma segura em termos de cópia e atribuição. Eles garantem que os recursos sejam gerenciados corretamente e que as cópias sejam feitas de maneira segura, evitando vazamentos de memória e comportamentos inesperados.
+
+É importante notar que, na versão C++98, a semântica de movimentação não está disponível. Portanto, não há necessidade de implementar construtores de movimentação ou operadores de movimentação.
+
+Ao seguir a Forma de Classe Canônica Ortodoxa em C++98, você garante que as operações de cópia e atribuição em sua classe são tratadas corretamente, evitando erros comuns e promovendo um código robusto e confiável.
+
+
+***
