@@ -1,9 +1,5 @@
-## Modulo 00
+## **Projeto: [Modulo 00](https://github.com/jorgeedualves/CPP/tree/main/Modulo_00)**
 
-**Projeto: [Modulo 00](https://github.com/jorgeedualves/CPP/tree/main/Modulo_00)**
-
-
-***
 ### Guardas de Inclusão: 
 Em C++, quando um arquivo de cabeçalho é incluído em vários arquivos de origem, pode ocorrer o problema da inclusão dupla, onde o mesmo arquivo de cabeçalho é incluído mais de uma vez em um mesmo arquivo de origem. Isso pode levar a erros de compilação devido à redefinição de definições, múltiplas definições de tipos e outras questões.
 
