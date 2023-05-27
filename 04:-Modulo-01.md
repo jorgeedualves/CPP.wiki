@@ -1,9 +1,4 @@
-## Modulo 00
-
-**Projeto: [Modulo 01](https://github.com/jorgeedualves/CPP/tree/main/Modulo_01)**
-
-***
-
+## **Projeto: [Modulo 01](https://github.com/jorgeedualves/CPP/tree/main/Modulo_01)**
 
 ### Alocação de memória
 
