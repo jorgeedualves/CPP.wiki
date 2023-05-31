@@ -104,6 +104,43 @@ Esses são apenas alguns exemplos de sobrecarga de operador em C++. A linguagem 
 
 É importante observar que nem todos os operadores podem ser sobrecarregados em C++. Além disso, a sobrecarga de operador deve ser usada com cuidado e consistência, seguindo as melhores práticas e garantindo que o comportamento sobrecarregado seja intuitivo e consistente com o esperado pelo programador.
 
+***
+### Explicit
+
+Em C++, o qualificador `explicit` é usado para controlar a conversão implícita de um tipo de dado. Quando um construtor ou um operador de conversão é marcado como `explicit`, isso significa que a conversão desse tipo não será realizada automaticamente de forma implícita pelo compilador.
+
+Ao marcar um construtor ou um operador de conversão como `explicit`, você está instruindo o compilador a exigir uma conversão explícita, onde o programador deve fazer a conversão manualmente utilizando a sintaxe apropriada.
+
+A principal finalidade do `explicit` é evitar conversões indesejadas e ambiguidades, especialmente quando a conversão pode ser considerada arriscada ou não intuitiva.
+
+Aqui está um exemplo que demonstra o uso do `explicit` em um construtor:
+
+```cpp
+class MyClass {
+public:
+    explicit MyClass(int value) {
+        // Construtor da classe
+    }
+};
+
+void MyFunction(MyClass obj) {
+    // Função que recebe um objeto MyClass como parâmetro
+}
+
+int main() {
+    MyClass obj1(10); // Criação direta do objeto com o valor 10
+    MyClass obj2 = 20; // Erro de compilação, conversão implícita não permitida
+
+    MyFunction(obj1); // Passagem direta do objeto como parâmetro
+    MyFunction(30); // Erro de compilação, conversão implícita não permitida
+
+    return 0;
+}
+```
+
+Neste exemplo, a classe `MyClass` possui um construtor marcado como `explicit`, o que significa que a conversão implícita a partir de um `int` para `MyClass` não é permitida. Portanto, quando tentamos criar um objeto `MyClass` usando uma atribuição direta (`MyClass obj2 = 20;`) ou passar um valor `int` diretamente para uma função (`MyFunction(30);`), ocorrerá um erro de compilação.
+
+A utilização do `explicit` garante que a conversão seja feita explicitamente pelo programador, evitando conversões inesperadas e fornecendo um código mais claro e menos propenso a erros. É uma forma de garantir a intencionalidade das conversões de tipo no código.
 
 ***
 ### Forma de Classe Canônica Ortodoxa
