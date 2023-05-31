@@ -1,6 +1,6 @@
 ## **Projeto: [Modulo 02](https://github.com/jorgeedualves/CPP/tree/main/Modulo_02)**
 
-### polimorfismo ad-hoc
+### Polimorfismo ad-hoc
 
 O polimorfismo ad-hoc, também conhecido como sobrecarga de função, é uma forma de polimorfismo em C++. Ele permite que você defina várias funções com o mesmo nome, mas com parâmetros diferentes, permitindo que você execute a função apropriada com base nos tipos dos argumentos passados para ela.
 
@@ -38,6 +38,70 @@ No `main()`, chamamos a função `soma` duas vezes: uma vez com dois inteiros e 
 
 O polimorfismo ad-hoc é uma maneira flexível e conveniente de lidar com diferentes tipos de dados em C++, permitindo que você escreva código mais genérico e reutilizável.
 
+***
+### Copy constructor
+
+O copy constructor, ou construtor de cópia, é um tipo especial de construtor em C++ que é usado para criar um novo objeto a partir de um objeto existente do mesmo tipo. Ele realiza uma cópia profunda dos membros do objeto original para o novo objeto, garantindo que os dados sejam replicados corretamente.
+
+A sintaxe básica para definir um copy constructor em C++ é a seguinte:
+
+```cpp
+class MyClass {
+public:
+    MyClass(); // Construtor padrão
+    MyClass(const MyClass& other); // Construtor de cópia
+    // Outros membros e métodos da classe
+};
+```
+Aqui estão alguns pontos importantes sobre o copy constructor:
+
+    O copy constructor recebe uma referência constante para um objeto do mesmo tipo como parâmetro. Isso permite que o objeto original seja passado para o construtor de cópia sem modificar seus valores.
+
+    O construtor de cópia cria uma cópia profunda dos membros do objeto original. Ou seja, ele deve garantir que os dados dos membros do objeto original sejam replicados de forma adequada para o novo objeto. Isso é especialmente importante quando há recursos dinamicamente alocados, como ponteiros, que precisam ser tratados corretamente.
+
+    O copy constructor é chamado automaticamente em várias situações, como quando um objeto é passado por valor para uma função, quando um objeto é retornado por valor de uma função ou quando um objeto é inicializado com outro objeto do mesmo tipo.
+
+A implementação do copy constructor pode variar dependendo das necessidades específicas da classe. No entanto, geralmente envolve a criação de um novo objeto e a cópia de cada membro individualmente. Se houver membros que são ponteiros ou recursos alocados dinamicamente, pode ser necessário usar alocação dinâmica de memória e copiar os valores apropriados.
+
+Aqui está um exemplo básico de implementação de um copy constructor:
+
+```cpp
+#include <iostream>
+
+class MyClass {
+private:
+    int* data;
+
+public:
+    MyClass() {
+        data = new int(0);
+    }
+
+    // Copy constructor
+    MyClass(const MyClass& other) {
+        data = new int(*other.data);
+    }
+
+    ~MyClass() {
+        delete data;
+    }
+
+    int getData() const {
+        return *data;
+    }
+};
+
+int main() {
+    MyClass obj1;
+    MyClass obj2 = obj1; // Chamada do copy constructor
+    std::cout << obj2.getData() << std::endl; // Saída: 0
+
+    return 0;
+}
+```
+Neste exemplo, a classe MyClass possui um membro data que é um ponteiro para um inteiro. No construtor de cópia, um novo objeto é criado e o valor apontado pelo ponteiro data é copiado para o novo objeto. Isso garante que cada objeto tenha sua própria cópia dos dados.
+
+O copy constructor desempenha um papel importante ao lidar com objetos em C++ e é especialmente útil quando há necessidade de cópias profundas de dados. Ele permite que você crie cópias seguras e independentes de objetos existentes, garantindo a integridade dos dados e o comportamento adequado do programa.
 
 ***
 ### Sobrecarga de Operador
