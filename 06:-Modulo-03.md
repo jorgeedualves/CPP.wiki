@@ -10,6 +10,11 @@ A herança pública (`public inheritance`) é o tipo mais comum, onde todos os m
 
 A herança protegida (`protected inheritance`) é similar à herança pública, mas os membros públicos da classe base se tornam membros protegidos da classe derivada. Isso significa que eles só podem ser acessados pela classe derivada e por suas subclasses.
 
+
+***
+
+
+
 A herança privada (`private inheritance`) é um tipo especial de herança em que todos os membros públicos e protegidos da classe base se tornam membros privados da classe derivada. Isso significa que eles só podem ser acessados pela classe derivada e não são visíveis para o mundo externo.
 
 Para declarar uma classe derivada em C++98, você usa a palavra-chave `class`, seguida pelo nome da classe derivada, seguido pela palavra-chave `: public`, `protected` ou `private`, seguida pelo nome da classe base.
@@ -42,3 +47,50 @@ int main() {
 Neste exemplo, a classe `Animal` é a classe base e a classe `Cachorro` é a classe derivada. A classe derivada herda o método `comer()` da classe base e adiciona seu próprio método `latir()`. Através da herança, um objeto do tipo `Cachorro` pode acessar tanto o método herdado da classe base quanto seu próprio método.
 
 A herança em C++98 é uma forma eficaz de organizar e reutilizar código, permitindo criar hierarquias de classes e estabelecer relações de herança entre elas.
+
+
+***
+### Atributos Private e Protected:
+
+Em C++, os atributos de classe podem ser declarados como private, protected ou public, o que determina seu nível de acesso e visibilidade dentro da hierarquia de classes. Aqui está a diferença entre os atributos private e protected:
+
+**Atributos private:**
+
+Os atributos declarados como private são acessíveis somente dentro da própria classe. Isso significa que eles não podem ser acessados diretamente por objetos da classe ou por classes derivadas. Esses atributos são usados para encapsular dados e fornecer controle estrito sobre o acesso a eles. Somente os métodos membros da classe têm acesso direto aos atributos private. Essa é a forma mais restritiva de acesso.
+
+Exemplo:
+
+```CPP
+class MinhaClasse {
+private:
+    int atributoPrivate;
+
+public:
+    void meuMetodo() {
+        atributoPrivate = 10; // Acesso direto ao atributo private dentro da própria classe
+    }
+};
+```
+**Atributos protected:**
+
+Os atributos declarados como protected têm um nível de acesso mais permissivo. Eles são acessíveis dentro da própria classe, bem como por classes derivadas (subclasses). Isso significa que as classes derivadas têm acesso direto aos atributos protected da classe base. No entanto, objetos da classe não derivada não podem acessar diretamente esses atributos. Os atributos protected são úteis quando você deseja permitir que as subclasses acessem e modifiquem certos dados, mas deseja evitar acesso direto por objetos da classe base.
+
+Exemplo:
+
+```CPP
+class MinhaClasse {
+protected:
+    int atributoProtected;
+};
+
+class MinhaClasseDerivada : public MinhaClasse {
+public:
+    void meuMetodo() {
+        atributoProtected = 20; // Acesso direto ao atributo protected da classe base
+    }
+};
+```
+
+No exemplo acima, a classe MinhaClasseDerivada herda de MinhaClasse e, portanto, tem acesso direto ao atributo atributoProtected da classe base. Isso permite que a classe derivada modifique esse atributo. Objetos da classe MinhaClasse não podem acessar diretamente o atributo protected.
+
+Em resumo, a diferença entre private e protected está na visibilidade e no acesso aos atributos da classe. Atributos private são acessíveis apenas pela própria classe, enquanto atributos protected também são acessíveis por classes derivadas. Essa distinção é importante para garantir o encapsulamento de dados e controlar o acesso aos membros da classe.
