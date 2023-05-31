@@ -55,11 +55,11 @@ public:
 ```
 Aqui estão alguns pontos importantes sobre o copy constructor:
 
-    O copy constructor recebe uma referência constante para um objeto do mesmo tipo como parâmetro. Isso permite que o objeto original seja passado para o construtor de cópia sem modificar seus valores.
+* O copy constructor recebe uma referência constante para um objeto do mesmo tipo como parâmetro. Isso permite que o objeto original seja passado para o construtor de cópia sem modificar seus valores.
 
-    O construtor de cópia cria uma cópia profunda dos membros do objeto original. Ou seja, ele deve garantir que os dados dos membros do objeto original sejam replicados de forma adequada para o novo objeto. Isso é especialmente importante quando há recursos dinamicamente alocados, como ponteiros, que precisam ser tratados corretamente.
+* O construtor de cópia cria uma cópia profunda dos membros do objeto original. Ou seja, ele deve garantir que os dados dos membros do objeto original sejam replicados de forma adequada para o novo objeto. Isso é especialmente importante quando há recursos dinamicamente alocados, como ponteiros, que precisam ser tratados corretamente.
 
-    O copy constructor é chamado automaticamente em várias situações, como quando um objeto é passado por valor para uma função, quando um objeto é retornado por valor de uma função ou quando um objeto é inicializado com outro objeto do mesmo tipo.
+* O copy constructor é chamado automaticamente em várias situações, como quando um objeto é passado por valor para uma função, quando um objeto é retornado por valor de uma função ou quando um objeto é inicializado com outro objeto do mesmo tipo.
 
 A implementação do copy constructor pode variar dependendo das necessidades específicas da classe. No entanto, geralmente envolve a criação de um novo objeto e a cópia de cada membro individualmente. Se houver membros que são ponteiros ou recursos alocados dinamicamente, pode ser necessário usar alocação dinâmica de memória e copiar os valores apropriados.
 
