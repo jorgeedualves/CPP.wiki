@@ -211,8 +211,9 @@ A inicialização para atribuir valores iniciais aos membros da classe em C++ é
 
 Existem duas formas comuns de inicializar os membros da classe em C++: a lista de inicialização e a atribuição no corpo do construtor.
 
-    Lista de inicialização:
-    A lista de inicialização é usada para definir os valores iniciais dos membros da classe antes que o corpo do construtor seja executado. Ela segue a sintaxe : nomeMembro(valorInicial), ... e é colocada após a declaração do construtor. Cada membro da classe é inicializado separadamente, e os membros são separados por vírgulas.
+Lista de inicialização:
+
+A lista de inicialização é usada para definir os valores iniciais dos membros da classe antes que o corpo do construtor seja executado. Ela segue a sintaxe : nomeMembro(valorInicial), ... e é colocada após a declaração do construtor. Cada membro da classe é inicializado separadamente, e os membros são separados por vírgulas.
 
 Exemplo:
 ```cpp
@@ -231,8 +232,9 @@ public:
 
 Nesse exemplo, os membros _valor1 são inicializados com o valor 10, _valor2 com 3.14 e _valor3 com "Hello".
 
-    Atribuição no corpo do construtor:
-    A outra forma de inicializar os membros da classe é atribuir valores a eles no corpo do construtor usando o operador de atribuição (=). Isso é feito dentro do corpo do construtor, depois da lista de inicialização. A atribuição ocorre individualmente para cada membro.
+Atribuição no corpo do construtor:
+
+A outra forma de inicializar os membros da classe é atribuir valores a eles no corpo do construtor usando o operador de atribuição (=). Isso é feito dentro do corpo do construtor, depois da lista de inicialização. A atribuição ocorre individualmente para cada membro.
 
 Exemplo:
 
