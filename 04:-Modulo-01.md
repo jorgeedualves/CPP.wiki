@@ -205,6 +205,58 @@ Dessa forma, ao chamar o método print() do objeto Rectangle, podemos ver que os
 Portanto, ao usar um parâmetro de referência em um construtor, você pode fornecer um objeto existente para inicializar corretamente os membros do novo objeto criado. Isso permite uma inicialização precisa e flexível dos membros, com acesso direto ao objeto referenciado dentro do construtor.
 
 ***
+### Atribuir Valores Iniciais aos Membros de uma classe:
+
+A inicialização para atribuir valores iniciais aos membros da classe em C++ é uma etapa importante no processo de criação de objetos. Permite definir valores iniciais para os membros da classe durante a criação do objeto, garantindo que estejam prontos para uso imediatamente.
+
+Existem duas formas comuns de inicializar os membros da classe em C++: a lista de inicialização e a atribuição no corpo do construtor.
+
+    Lista de inicialização:
+    A lista de inicialização é usada para definir os valores iniciais dos membros da classe antes que o corpo do construtor seja executado. Ela segue a sintaxe : nomeMembro(valorInicial), ... e é colocada após a declaração do construtor. Cada membro da classe é inicializado separadamente, e os membros são separados por vírgulas.
+
+Exemplo:
+```cpp
+class MyClass {
+private:
+    int _valor1;
+    double _valor2;
+    std::string _valor3;
+
+public:
+    MyClass() : _valor1(10), _valor2(3.14), _valor3("Hello") {
+        // Corpo do construtor
+    }
+};
+```
+
+Nesse exemplo, os membros _valor1 são inicializados com o valor 10, _valor2 com 3.14 e _valor3 com "Hello".
+
+    Atribuição no corpo do construtor:
+    A outra forma de inicializar os membros da classe é atribuir valores a eles no corpo do construtor usando o operador de atribuição (=). Isso é feito dentro do corpo do construtor, depois da lista de inicialização. A atribuição ocorre individualmente para cada membro.
+
+Exemplo:
+
+```cpp
+class MyClass {
+private:
+    int _valor1;
+    double _valor2;
+    std::string _valor3;
+
+public:
+    MyClass() {
+        _valor1 = 10;
+        _valor2 = 3.14;
+        _valor3 = "Hello";
+        // Corpo do construtor
+    }
+};
+```
+Nesse exemplo, os membros _valor1, _valor2 e _valor3 são atribuídos com os valores 10, 3.14 e "Hello", respectivamente.
+
+Ambas as formas são válidas para inicializar os membros da classe. No entanto, a lista de inicialização é geralmente preferida por ser mais eficiente e permitir inicializações diretas dos membros, evitando a atribuição desnecessária de valores padrão. Além disso, alguns membros da classe podem exigir inicialização direta usando a lista de inicialização, como membros constantes ou referências.
+
+***
 
 ### Instrução switch
 
