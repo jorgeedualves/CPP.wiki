@@ -128,6 +128,81 @@ As referências em C++ são frequentemente usadas como parâmetros de função p
 
 As referências em C++ oferecem uma maneira conveniente e segura de trabalhar com objetos existentes, evitando cópias desnecessárias e fornecendo uma sintaxe mais intuitiva e legível para manipular objetos.
 
+***
+### Referência a um objeto como parâmetro
+
+Em C++, um construtor que tenha uma referência a um objeto como parâmetro permite que você inicialize o novo objeto com um objeto existente passado por referência. Isso permite que o construtor tenha acesso direto ao objeto referenciado e possa usá-lo para inicializar os membros do novo objeto de maneira adequada.
+
+Quando um construtor recebe uma referência como parâmetro, a sintaxe para a declaração desse parâmetro é a seguinte:
+
+```cpp
+class MyClass {
+public:
+    MyClass(OutraClasse& objetoRef) {
+        // Inicialização dos membros usando o objeto referenciado
+    }
+};
+```
+Aqui estão alguns pontos importantes sobre a passagem de uma referência como parâmetro para um construtor:
+
+    A referência deve ser declarada como uma referência não constante (&) para permitir que o construtor modifique o objeto referenciado, se necessário. No entanto, se você não deseja que o construtor modifique o objeto referenciado, pode usar uma referência constante (const &).
+
+    A referência permite que o construtor tenha acesso direto ao objeto referenciado, permitindo que você inicialize os membros do novo objeto com base nos valores do objeto referenciado.
+
+    Quando você cria um novo objeto usando esse construtor e passa um objeto existente por referência, o construtor é responsável por definir os valores iniciais dos membros do novo objeto.
+
+Aqui está um exemplo básico para ilustrar o uso de um construtor que recebe uma referência como parâmetro:
+
+```cpp
+#include <iostream>
+
+class Point {
+private:
+    int x;
+    int y;
+
+public:
+    Point(int xPos, int yPos) : x(xPos), y(yPos) {}
+
+    void print() const {
+        std::cout << "x: " << x << ", y: " << y << std::endl;
+    }
+};
+
+class Rectangle {
+private:
+    Point& topLeft;
+    int width;
+    int height;
+
+public:
+    Rectangle(Point& tl, int w, int h) : topLeft(tl), width(w), height(h) {}
+
+    void print() const {
+        std::cout << "Top left corner: ";
+        topLeft.print();
+        std::cout << "Width: " << width << ", Height: " << height << std::endl;
+    }
+};
+
+int main() {
+    Point topLeft(2, 4);
+    Rectangle rect(topLeft, 10, 5);
+
+    rect.print();
+
+    return 0;
+}
+```
+Neste exemplo, temos as classes Point e Rectangle. A classe Point representa um ponto no plano com coordenadas x e y. A classe Rectangle representa um retângulo com um canto superior esquerdo (representado por um objeto Point), largura e altura.
+
+No construtor da classe Rectangle, recebemos uma referência para um objeto Point (Point& tl) que será usado como o canto superior esquerdo do retângulo. Usamos essa referência para inicializar o membro topLeft do objeto Rectangle. Os valores da largura e altura são passados como parâmetros regulares.
+
+Ao criar um objeto Rectangle no main(), passamos o objeto topLeft existente por referência para o construtor. Isso nos permite inicializar corretamente o membro topLeft do retângulo com as coordenadas do objeto topLeft original.
+
+Dessa forma, ao chamar o método print() do objeto Rectangle, podemos ver que os valores do ponto superior esquerdo estão corretamente definidos e correspondem ao objeto Point original passado como referência.
+
+Portanto, ao usar um parâmetro de referência em um construtor, você pode fornecer um objeto existente para inicializar corretamente os membros do novo objeto criado. Isso permite uma inicialização precisa e flexível dos membros, com acesso direto ao objeto referenciado dentro do construtor.
 
 ***
 
