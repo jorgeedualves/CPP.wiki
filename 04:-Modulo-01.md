@@ -145,11 +145,11 @@ public:
 ```
 Aqui estão alguns pontos importantes sobre a passagem de uma referência como parâmetro para um construtor:
 
-    A referência deve ser declarada como uma referência não constante (&) para permitir que o construtor modifique o objeto referenciado, se necessário. No entanto, se você não deseja que o construtor modifique o objeto referenciado, pode usar uma referência constante (const &).
+A referência deve ser declarada como uma referência não constante (&) para permitir que o construtor modifique o objeto referenciado, se necessário. No entanto, se você não deseja que o construtor modifique o objeto referenciado, pode usar uma referência constante (const &).
 
-    A referência permite que o construtor tenha acesso direto ao objeto referenciado, permitindo que você inicialize os membros do novo objeto com base nos valores do objeto referenciado.
+A referência permite que o construtor tenha acesso direto ao objeto referenciado, permitindo que você inicialize os membros do novo objeto com base nos valores do objeto referenciado.
 
-    Quando você cria um novo objeto usando esse construtor e passa um objeto existente por referência, o construtor é responsável por definir os valores iniciais dos membros do novo objeto.
+Quando você cria um novo objeto usando esse construtor e passa um objeto existente por referência, o construtor é responsável por definir os valores iniciais dos membros do novo objeto.
 
 Aqui está um exemplo básico para ilustrar o uso de um construtor que recebe uma referência como parâmetro:
 
