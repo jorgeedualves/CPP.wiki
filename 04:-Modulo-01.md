@@ -331,13 +331,13 @@ Os atributos podem ser usados para controlar várias características do compila
 
 A lista de atributos disponíveis pode variar de acordo com o compilador e a versão do C++. Alguns atributos comuns incluem:
 
-    * **noreturn:** Indica que uma função não retorna ao ponto de chamada. Isso pode ajudar o compilador a realizar otimizações e emitir avisos apropriados.
+* **noreturn:** Indica que uma função não retorna ao ponto de chamada. Isso pode ajudar o compilador a realizar otimizações e emitir avisos apropriados.
     * **const:** Indica que uma função não possui efeitos colaterais e não modifica o estado do objeto. Isso permite que o compilador realize otimizações adicionais.
-    * **packed:** Especifica que uma estrutura deve ser compactada, removendo qualquer preenchimento de bytes entre membros.
-    * **aligned:** Especifica o alinhamento de memória de uma variável ou estrutura.
-    * **deprecated:** Marca uma função ou variável como obsoleta e sinaliza que seu uso deve ser evitado.
-    *  **unused:** Suprime os avisos do compilador quando uma variável ou função não é usada.
-    *  **fallthrough:** Indica uma queda intencional através de casos em um bloco switch, como discutido anteriormente.
+* **packed:** Especifica que uma estrutura deve ser compactada, removendo qualquer preenchimento de bytes entre membros.
+* **aligned:** Especifica o alinhamento de memória de uma variável ou estrutura.
+* **deprecated:** Marca uma função ou variável como obsoleta e sinaliza que seu uso deve ser evitado.
+*  **unused:** Suprime os avisos do compilador quando uma variável ou função não é usada.
+*  **fallthrough:** Indica uma queda intencional através de casos em um bloco switch, como discutido anteriormente.
 
 É importante observar que o __attribute__ é uma extensão específica do compilador e pode não ser compatível em todas as plataformas ou com todos os compiladores C++. 
 
