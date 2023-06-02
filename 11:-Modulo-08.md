@@ -105,7 +105,7 @@ Este é um exemplo básico de como usar um iterador para percorrer um contêiner
 
 
 ***
-### Algorithn:
+### Algorithm:
 
 A biblioteca `<algorithm>` em C++ fornece uma ampla variedade de algoritmos genéricos para trabalhar com sequências de elementos. Esses algoritmos são implementados como funções e podem ser usados para executar várias operações em contêineres, como ordenação, pesquisa, transformação, contagem, remoção e muito mais. A biblioteca `<algorithm>` é parte da biblioteca padrão do C++ e é uma das partes mais poderosas e úteis da linguagem.
 
