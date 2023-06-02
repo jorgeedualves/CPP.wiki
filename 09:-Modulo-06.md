@@ -152,6 +152,9 @@ O `const_cast` deve ser usado com cautela, pois pode contornar as regras de cons
 
 
 ***
+
+### reinterpret_cast
+
 Em C++, o `reinterpret_cast` é um operador usado para converter um tipo de ponteiro ou referência para outro tipo de ponteiro ou referência, mesmo que os tipos não estejam relacionados ou sejam incompatíveis. Ele permite reinterpretar a representação de bits de um objeto em outro tipo.
 
 O `reinterpret_cast` é considerado o cast mais perigoso em C++ porque ignora as relações de tipo e faz conversões explícitas de bits, sem realizar nenhuma verificação de segurança. É uma operação de baixo nível que deve ser usada com extrema cautela e apenas em situações específicas, como manipulação direta de memória ou interoperação com código legado.
