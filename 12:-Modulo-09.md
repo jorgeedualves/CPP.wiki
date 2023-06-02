@@ -1,48 +1,58 @@
 ## Projeto: [Modulo 09](https://github.com/jorgeedualves/CPP/tree/main/Modulo_09)
 
-### try-catch
+***
+### STL
 
-Em C++, o bloco `try-catch` é usado para capturar e lidar com exceções lançadas durante a execução de um bloco de código. Ele permite que você escreva um código que possa lidar com erros e tomar ações apropriadas quando uma exceção ocorre.
+A STL (Standard Template Library) em C++ é uma biblioteca padrão que fornece uma coleção de classes e algoritmos genéricos para manipulação de dados. Ela é uma parte essencial da biblioteca padrão do C++ e oferece uma variedade de componentes, como contêineres, iteradores, algoritmos e funções.
 
-A estrutura básica do `try-catch` é a seguinte:
+A STL é projetada para ser eficiente, flexível e fácil de usar. Ela é baseada em templates, o que significa que os componentes da STL podem ser parametrizados com diferentes tipos de dados, permitindo a reutilização de código e a criação de estruturas de dados e algoritmos genéricos.
 
-```cpp
-try {
-    // Bloco de código que pode lançar uma exceção
-} catch (TipoExcecao1& ex1) {
-    // Bloco de código para lidar com a exceção TipoExcecao1
-} catch (TipoExcecao2& ex2) {
-    // Bloco de código para lidar com a exceção TipoExcecao2
-} catch (...) {
-    // Bloco de código para lidar com quaisquer outras exceções não capturadas anteriormente
-}
-```
-
-Aqui está uma descrição dos componentes do `try-catch`:
-
-- O bloco `try` contém o código que pode lançar uma exceção. É dentro deste bloco que você deve colocar o código suscetível a erros ou que possa gerar exceções.
-- Os blocos `catch` especificam os tipos de exceção que você deseja capturar e tratá-los. Cada bloco `catch` possui um tipo de exceção seguido por uma variável (por referência) que receberá a exceção lançada. Dentro do bloco `catch`, você pode escrever código para lidar com a exceção de acordo com suas necessidades.
-- O último bloco `catch (...)` é opcional e captura qualquer exceção que não tenha sido capturada pelos blocos `catch` anteriores. Isso pode ser útil quando você deseja lidar com todas as exceções de maneira genérica.
-
-Aqui está um exemplo simples que demonstra o uso do `try-catch` em C++:
+Aqui está um exemplo que ilustra o uso de alguns componentes da STL:
 
 ```cpp
 #include <iostream>
+#include <vector>
+#include <algorithm>
 
 int main() {
-    try {
-        int divisor = 0;
-        int resultado = 10 / divisor; // Divisão por zero, lançará uma exceção
+    // Criar um vetor de inteiros
+    std::vector<int> numbers = {5, 2, 8, 1, 9};
 
-        std::cout << "Resultado: " << resultado << std::endl;
-    } catch (std::exception& ex) {
-        std::cout << "Ocorreu uma exceção: " << ex.what() << std::endl;
+    // Ordenar o vetor em ordem crescente
+    std::sort(numbers.begin(), numbers.end());
+
+    // Imprimir os números ordenados
+    for (int num : numbers) {
+        std::cout << num << " ";
     }
+    std::cout << std::endl;
+
+    // Encontrar o valor máximo no vetor
+    int maxNumber = *std::max_element(numbers.begin(), numbers.end());
+    std::cout << "Valor máximo: " << maxNumber << std::endl;
+
+    // Verificar se o vetor está vazio
+    bool isEmpty = numbers.empty();
+    std::cout << "O vetor está vazio? " << (isEmpty ? "Sim" : "Não") << std::endl;
 
     return 0;
 }
 ```
+Neste exemplo, usamos a STL para realizar algumas operações em um vetor de inteiros. Primeiro, usamos a classe std::vector para criar um vetor chamado numbers e inicializamos com alguns valores.
 
-Neste exemplo, estamos tentando dividir o número 10 por zero, o que resultará em uma exceção `std::exception`. Dentro do bloco `try`, essa exceção é lançada e, em seguida, capturada pelo bloco `catch`, onde exibimos uma mensagem de erro.
+Em seguida, usamos a função std::sort da biblioteca <algorithm> para ordenar os elementos do vetor em ordem crescente. Passamos os iteradores numbers.begin() e numbers.end() como argumentos para std::sort.
 
-O uso do `try-catch` permite que você trate exceções de maneira adequada e adote medidas corretivas ou alternativas quando ocorrerem. É importante ressaltar que o bloco `catch` só é executado se uma exceção for lançada dentro do bloco `try`. Caso contrário, o fluxo do programa continuará normalmente.
+Depois, usamos a função std::max_element da biblioteca <algorithm> para encontrar o valor máximo no vetor. Ela retorna um iterador para o elemento máximo, e usamos o operador de desreferência * para obter o valor máximo em si.
+
+Por fim, usamos a função std::vector::empty para verificar se o vetor está vazio.
+
+Ao executar o programa, ele imprimirá os números ordenados, o valor máximo e se o vetor está vazio:
+
+```cpp
+1 2 5 8 9
+Valor máximo: 9
+O vetor está vazio? Não
+```
+Este é apenas um exemplo básico que demonstra o uso de alguns componentes da STL. A biblioteca STL oferece muitos outros contêineres, algoritmos e funções que podem ser explorados para resolver uma ampla variedade de problemas de programação.
+
+
