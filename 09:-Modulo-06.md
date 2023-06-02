@@ -107,3 +107,45 @@ int main() {
 Nesse exemplo, o `dynamic_cast` é usado para converter um ponteiro `Base*` para um ponteiro `Derived*`. Se a conversão for segura (ou seja, o objeto real apontado pelo `Base*` for uma instância de `Derived`), o `dynamic_cast` retornará um ponteiro válido para `Derived*`. Caso contrário, ele retornará um ponteiro nulo.
 
 O `dynamic_cast` é uma ferramenta poderosa para trabalhar com hierarquias de classes polimórficas e permite escrever código mais seguro e robusto em C++. No entanto, seu uso deve ser feito com cuidado e apenas quando necessário.
+
+***
+
+### const_cast
+
+Em C++, o `const_cast` é um operador usado para remover ou adicionar a constância a um objeto. Ele permite que você modifique um objeto que foi originalmente declarado como `const`, ou adicione o modificador `const` a um objeto que não foi originalmente declarado como `const`.
+
+A sintaxe básica do `const_cast` é a seguinte:
+
+```cpp
+const_cast<T>(expressao);
+```
+
+onde `T` é o tipo de destino para o qual você deseja fazer a conversão.
+
+Algumas características importantes do `const_cast` são:
+
+1. Ele é usado principalmente para contornar a constância de um objeto e permitir modificações. No entanto, é importante ter em mente que modificar um objeto originalmente declarado como `const` é um comportamento indefinido se o objeto for realmente imutável.
+2. Ele é usado quando você precisa chamar uma função que não é declarada como `const`, mas deseja passar um objeto `const` como argumento. O `const_cast` permite remover a constância temporariamente para fazer a chamada da função.
+3. Ele também pode ser usado para adicionar o modificador `const` a um objeto, tornando-o imutável. No entanto, isso geralmente não é recomendado, pois você pode declarar diretamente o objeto como `const` em vez de usar o `const_cast`.
+
+Aqui está um exemplo de uso do `const_cast`:
+
+```cpp
+void modifyObject(int* ptr) {
+    // Modificando um objeto originalmente declarado como const
+    *const_cast<int*>(ptr) = 42;
+}
+
+int main() {
+    const int value = 10;
+
+    // Chamando uma função não-const com um objeto const
+    modifyObject(const_cast<int*>(&value));
+
+    return 0;
+}
+```
+
+Nesse exemplo, o `const_cast` é usado para remover a constância do ponteiro `ptr` dentro da função `modifyObject`, permitindo que o objeto seja modificado. No entanto, é importante notar que modificar um objeto originalmente declarado como `const` pode levar a comportamentos indefinidos.
+
+O `const_cast` deve ser usado com cautela, pois pode contornar as regras de constância e introduzir erros sutis. É recomendado utilizá-lo apenas quando necessário e com pleno entendimento dos riscos envolvidos. É sempre preferível declarar objetos corretamente como `const` ou não-`const`, em vez de confiar no `const_cast`.
