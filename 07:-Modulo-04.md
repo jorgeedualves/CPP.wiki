@@ -1,6 +1,6 @@
 ## Projeto: [Modulo 04](https://github.com/jorgeedualves/CPP/tree/main/Modulo_04)
 
-### Polimorfismo de subtipos
+### Polimorfismo de subtipos:
 
 O polimorfismo de subtipos em C++ é uma característica da linguagem que permite tratar objetos de classes derivadas como se fossem objetos da classe base. Isso significa que um objeto de uma classe derivada pode ser atribuído a um ponteiro ou referência da classe base, e as chamadas de métodos são resolvidas em tempo de execução com base no tipo real do objeto.
 
@@ -54,7 +54,7 @@ O polimorfismo de subtipos permite escrever código flexível, reutilizável e e
 
 ***
 
-### Classes Abstratas
+### Classes Abstratas:
 
 Em C++, uma classe abstrata é uma classe que não pode ser instanciada diretamente, mas serve como uma base para outras classes derivadas. Ela contém pelo menos um método virtual puro, também conhecido como função membro pura, que não possui implementação na classe abstrata. A presença de pelo menos um método virtual puro torna a classe abstrata.
 
@@ -109,6 +109,56 @@ Nesse exemplo, a classe `Animal` é uma classe abstrata, pois possui um método 
 Observe que não é possível criar uma instância direta da classe `Animal`, pois ela é abstrata. No entanto, podemos criar ponteiros para `Animal` e atribuir a eles objetos das classes derivadas. Ao chamar o método `fazerSom()` através desses ponteiros, a chamada é resolvida em tempo de execução para o método apropriado da classe derivada real.
 
 As classes abstratas fornecem uma maneira de definir uma interface comum para classes derivadas e promovem o polimorfismo de subtipos em C++. Elas são uma ferramenta poderosa para projetar hierarquias de classes e estabelecer um contrato entre a classe base e suas subclasses.
+
+***
+
+### Função Virtual Comum:
+
+Uma função virtual comum é declarada na classe base usando a palavra-chave virtual, mas ela possui uma implementação concreta. Isso significa que a função virtual tem uma implementação padrão na classe base e pode ser chamada diretamente nessa classe, bem como nas classes derivadas. No entanto, as classes derivadas têm a opção de substituir a implementação da função virtual se necessário.
+
+```cpp
+class Shape {
+public:
+    virtual double area() const {
+        return 0.0; // Implementação padrão
+    }
+};
+
+class Circle : public Shape {
+public:
+    double area() const {
+        // Implementação específica para círculos
+    }
+};
+```
+
+Nesse exemplo, a classe Shape contém uma função virtual area(), que tem uma implementação padrão que retorna 0.0. A classe derivada Circle substitui a implementação da função area() para calcular a área de um círculo específico.
+
+
+***
+
+
+### Função Virtual Pura:
+
+Uma função virtual pura é declarada na classe base usando a palavra-chave virtual e a especificação = 0 no final da declaração. Uma função virtual pura não possui uma implementação na classe base, sendo puramente virtual. Isso significa que a classe base é considerada abstrata e não pode ser instanciada diretamente. As classes derivadas são obrigadas a fornecer uma implementação para a função virtual pura.
+
+```cpp
+class Shape {
+public:
+    virtual double area() const = 0; // Função virtual pura
+};
+
+class Circle : public Shape {
+public:
+    double area() const {
+        // Implementação específica para círculos
+    }
+};
+```
+
+Nesse exemplo, a classe Shape contém uma função virtual pura area(), indicada pela especificação = 0. Isso torna a classe Shape abstrata e não pode ser instanciada. A classe derivada Circle é obrigada a fornecer uma implementação para a função area() para ser considerada uma classe concreta.
+
+Resumindo, a diferença entre uma função virtual comum e uma função virtual pura é que a função virtual comum possui uma implementação concreta na classe base e pode ser chamada diretamente, enquanto a função virtual pura não possui uma implementação na classe base e exige que as classes derivadas forneçam uma implementação. A presença de uma função virtual pura torna a classe base abstrata e não pode ser instanciada.
 
 ***
 
