@@ -1,3 +1,109 @@
 ## Projeto: [Modulo 06](https://github.com/jorgeedualves/CPP/tree/main/Modulo_06)
 
 ***
+### C++ Casts:
+
+Em C++, existem quatro tipos de casts que podem ser usados para converter tipos de dados: `static_cast`, `dynamic_cast`, `reinterpret_cast` e `const_cast`. Cada um desses casts tem um propósito específico e comportamento diferente.
+
+1. `static_cast`: É usado principalmente para conversões seguras de tipos relacionados. Pode ser usado para converter tipos numéricos, fazer conversões entre tipos relacionados por herança, converter ponteiros e referências para tipos relacionados e realizar conversões implícitas entre tipos primitivos.
+
+2. `dynamic_cast`: É usado para converter ponteiros e referências de tipos polimórficos durante o tempo de execução. Ele permite converter um ponteiro ou referência de uma classe base para um ponteiro ou referência de uma classe derivada, desde que a conversão seja segura. Ele retorna um ponteiro nulo se a conversão não for possível ou insegura.
+
+3. `reinterpret_cast`: É usado para converter um tipo de ponteiro ou referência para outro tipo de ponteiro ou referência, independentemente da compatibilidade entre os tipos. Ele permite realizar conversões de tipo mais perigosas e de baixo nível, como converter um ponteiro para um inteiro ou converter entre ponteiros de tipos completamente diferentes. Esse cast deve ser usado com cuidado, pois pode resultar em comportamento indefinido se usado incorretamente.
+
+4. `const_cast`: É usado para remover a constância ou adicionar constância a um objeto. Ele permite remover ou adicionar o modificador `const` de um ponteiro ou referência, permitindo que você faça modificações em um objeto originalmente declarado como `const`. No entanto, é importante usar `const_cast` com cuidado, pois modificar um objeto originalmente declarado como `const` pode levar a comportamento indefinido se o objeto for realmente imutável.
+
+É importante notar que o uso de casts em C++ deve ser feito com cautela, pois eles podem contornar mecanismos de segurança e introduzir erros sutis. É sempre recomendado usar casts apenas quando necessário e ter um bom entendimento do comportamento e das restrições de cada tipo de cast.
+
+***
+
+### Static_Cast:
+
+O `static_cast` é um operador de C++ que permite a conversão entre tipos de dados. Ele é usado para converter um tipo de dado em outro, desde que a conversão seja segura e esteja dentro das regras e limitações do C++. O `static_cast` é usado em situações em que o programador sabe que a conversão entre tipos é segura e pode ser realizada sem problemas.
+
+Um exemplo comum de uso do `static_cast` é quando se deseja converter um valor de ponto flutuante em um inteiro. O `static_cast` pode ser usado nessa situação para realizar a conversão de maneira segura, desde que o valor do ponto flutuante esteja dentro da faixa de valores permitidos para um inteiro.
+
+```cpp
+double d = 3.14159;
+int i = static_cast<int>(d);
+
+```
+
+É importante lembrar que o `static_cast` não verifica se a conversão é segura em tempo de execução. Portanto, se a conversão não for segura, podem ocorrer erros ou comportamentos indesejados no programa.
+
+O `static_cast` também pode ser usado para fazer conversões entre ponteiros e referências de diferentes tipos. Nesse caso, o programador deve ter certeza de que a conversão é segura, para evitar problemas com ponteiros inválidos ou referências nulas.
+
+```cpp
+class Base {
+public:
+    virtual void foo() {}
+};
+
+class Derived : public Base {
+public:
+    void bar() {}
+};
+
+Base* b = new Derived;
+Derived* d = static_cast<Derived*>(b);
+
+```
+
+Nesse exemplo, o `static_cast` é usado para converter um ponteiro de `Base` para um ponteiro de `Derived`. Isso é possível porque a classe `Derived` herda publicamente da classe `Base`.
+
+Em resumo, o `static_cast` é um operador útil em C++ para fazer conversões entre tipos de dados de maneira segura, desde que o programador verifique se a conversão é segura antes de realizá-la.
+
+***
+
+### Dynamic_Cast:
+
+Em C++, o `dynamic_cast` é um operador usado para realizar conversões de tipos polimórficos durante o tempo de execução. Ele é usado para converter ponteiros e referências de classes base para ponteiros e referências de classes derivadas.
+
+O `dynamic_cast` é especialmente útil quando se trabalha com hierarquias de classes onde a herança é usada com classes base e derivadas. Ele permite que você verifique se um ponteiro ou referência de uma classe base pode ser convertido com segurança em um ponteiro ou referência de uma classe derivada.
+
+A sintaxe básica do `dynamic_cast` é a seguinte:
+
+```cpp
+dynamic_cast<T*>(expressao);
+```
+
+onde `T*` é o tipo de ponteiro de destino para o qual você deseja converter a expressão.
+
+Algumas características importantes do `dynamic_cast` são:
+
+1. Ele retorna um ponteiro nulo se a conversão falhar ou for insegura. Isso permite que você verifique se a conversão foi bem-sucedida antes de usar o ponteiro resultante.
+2. Ele requer que as classes envolvidas tenham pelo menos uma função membro virtual. Isso é necessário para habilitar o mecanismo de dispatch dinâmico, que é fundamental para o `dynamic_cast`.
+3. Ele tem um desempenho um pouco mais lento em comparação com o `static_cast`, devido à verificação em tempo de execução necessária para determinar se a conversão é válida.
+
+Aqui está um exemplo de uso do `dynamic_cast`:
+
+```cpp
+class Base {
+    virtual void foo() {}
+};
+
+class Derived : public Base {
+    void foo() override {}
+};
+
+int main() {
+    Base* basePtr = new Derived();
+    Derived* derivedPtr = dynamic_cast<Derived*>(basePtr);
+
+    if (derivedPtr) {
+        // A conversão foi bem-sucedida
+        // Faça algo com derivedPtr...
+    }
+    else {
+        // A conversão falhou
+        // Faça algo em caso de falha...
+    }
+
+    delete basePtr;
+    return 0;
+}
+```
+
+Nesse exemplo, o `dynamic_cast` é usado para converter um ponteiro `Base*` para um ponteiro `Derived*`. Se a conversão for segura (ou seja, o objeto real apontado pelo `Base*` for uma instância de `Derived`), o `dynamic_cast` retornará um ponteiro válido para `Derived*`. Caso contrário, ele retornará um ponteiro nulo.
+
+O `dynamic_cast` é uma ferramenta poderosa para trabalhar com hierarquias de classes polimórficas e permite escrever código mais seguro e robusto em C++. No entanto, seu uso deve ser feito com cuidado e apenas quando necessário.
