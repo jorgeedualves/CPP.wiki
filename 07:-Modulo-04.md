@@ -161,6 +161,29 @@ Nesse exemplo, a classe Shape contém uma função virtual pura area(), indicada
 Resumindo, a diferença entre uma função virtual comum e uma função virtual pura é que a função virtual comum possui uma implementação concreta na classe base e pode ser chamada diretamente, enquanto a função virtual pura não possui uma implementação na classe base e exige que as classes derivadas forneçam uma implementação. A presença de uma função virtual pura torna a classe base abstrata e não pode ser instanciada.
 
 ***
+### Deep e Shallow Copy
+
+Em C++, a cópia de objetos pode ser classificada em dois tipos: cópia profunda (deep copy) e cópia superficial (shallow copy). Essas classificações se referem a como os dados são copiados entre objetos.
+
+#### Deep Copy (Cópia Profunda):
+
+A cópia profunda envolve a criação de um novo objeto e a cópia de todos os dados do objeto original para o novo objeto. Isso inclui copiar não apenas os valores dos membros de dados, mas também alocar novos recursos e copiar o conteúdo desses recursos.
+
+Para realizar uma cópia profunda, normalmente é necessário definir um construtor de cópia personalizado ou sobrecarregar o operador de atribuição (=) para a classe. Dentro dessa implementação personalizada, você precisa garantir que os dados do objeto original sejam copiados de forma independente para o novo objeto, evitando o compartilhamento de recursos.
+
+A cópia profunda é útil quando você deseja ter duas instâncias independentes de um objeto, onde as alterações em uma instância não afetarão a outra.
+
+#### Shallow Copy (Cópia Superficial):
+
+A cópia superficial envolve a criação de um novo objeto e a simples cópia dos valores dos membros de dados do objeto original para o novo objeto. Em vez de copiar os dados de forma independente, os ponteiros para recursos são apenas copiados, resultando em dois objetos que compartilham os mesmos recursos.
+
+A cópia superficial é realizada automaticamente pelo compilador por meio do construtor de cópia padrão ou do operador de atribuição (=). Isso pode ser problemático quando os objetos compartilham recursos dinamicamente alocados, pois as alterações em um objeto afetarão o outro.
+
+Normalmente, é necessário ter cuidado com a cópia superficial para garantir que a liberação de recursos seja feita corretamente para evitar vazamentos de memória ou uso após liberação (use-after-free) de recursos.
+
+Em resumo, a cópia profunda cria uma cópia independente do objeto original, enquanto a cópia superficial cria um novo objeto que compartilha recursos com o objeto original. A escolha entre os dois métodos depende do contexto e das necessidades específicas do programa.
+
+***
 
 ### Interfaces
 
