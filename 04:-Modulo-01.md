@@ -323,42 +323,42 @@ A declaração `switch` é frequentemente usada em situações em que várias op
 
 
 ***
-### __attribute__((fallthrough))
+###  Função estática
 
-O **__attribute__** é uma extensão específica de alguns compiladores C++ (como GCC e Clang) que permite adicionar atributos especiais a funções, variáveis, tipos e outras construções da linguagem. Esses atributos fornecem informações adicionais ou instruções específicas ao compilador sobre como tratar ou otimizar determinadas partes do código.
+função que pertence a uma classe, mas não requer uma instância dessa classe para ser chamada. Ela pode ser acessada diretamente através do nome da classe, sem a necessidade de criar um objeto da classe.
 
-Os atributos podem ser usados para controlar várias características do compilador, como otimizações, alinhamento de memória, tratamento de erros, visibilidade de símbolos, entre outros. Os atributos são especificados usando a sintaxe **__attribute__((atributo))**, onde "atributo" é o nome do atributo desejado.
-
-A lista de atributos disponíveis pode variar de acordo com o compilador e a versão do C++. Alguns atributos comuns incluem:
-
-* **noreturn:** Indica que uma função não retorna ao ponto de chamada. Isso pode ajudar o compilador a realizar otimizações e emitir avisos apropriados.
-* **const:** Indica que uma função não possui efeitos colaterais e não modifica o estado do objeto. Isso permite que o compilador realize otimizações adicionais.
-* **packed:** Especifica que uma estrutura deve ser compactada, removendo qualquer preenchimento de bytes entre membros.
-* **aligned:** Especifica o alinhamento de memória de uma variável ou estrutura.
-* **deprecated:** Marca uma função ou variável como obsoleta e sinaliza que seu uso deve ser evitado.
-*  **unused:** Suprime os avisos do compilador quando uma variável ou função não é usada.
-*  **fallthrough:** Indica uma queda intencional através de casos em um bloco switch, como discutido anteriormente.
-
-É importante observar que o __attribute__ é uma extensão específica do compilador e pode não ser compatível em todas as plataformas ou com todos os compiladores C++. 
-
-O objetivo do atributo **fallthrough** é indicar ao compilador que a queda intencional através de um caso em um bloco switch é intencional e não um erro ou um esquecimento. Isso ocorre porque, por padrão, o compilador C++ emite um aviso quando detecta uma queda não intencional através de um caso em um bloco switch, pois geralmente é um erro de lógica.
-
-Ao usar o atributo fallthrough, você está explicitamente informando ao compilador que a queda intencional através de um caso é desejada e faz parte da lógica do programa. Essa construção é útil em situações específicas em que você deseja que o código continue executando nos casos subsequentes de um bloco switch, mesmo que não haja uma cláusula break entre eles.
-
-Um exemplo de uso do atributo fallthrough seria o seguinte:
+Exemplo de uma função estática em C++:
 
 ```cpp
-switch (valor) {
-    case 1:
-        doSomething();
-        __attribute__((fallthrough));
-    case 2:
-        doAnotherThing();
-        break;
-    default:
-        handleDefault();
-        break;
+#include <iostream>
+
+class MathUtils {
+public:
+    static int add(int a, int b) {
+        return a + b;
+    }
+};
+
+int main() {
+    int result = MathUtils::add(3, 5);
+    std::cout << "Result: " << result << std::endl;
+    
+    return 0;
 }
+
 ```
 
-Nesse exemplo, o atributo fallthrough é usado para indicar ao compilador que, após a execução do caso 1, o código deve continuar executando o caso 2 sem interrupção. Isso permite um fluxo de controle não interrompido e é uma maneira de expressar intencionalmente uma queda através de casos em um bloco switch sem que o compilador emita um aviso.
+Neste exemplo, temos uma classe chamada MathUtils que contém uma função estática chamada add. A função add recebe dois inteiros como parâmetros e retorna a soma deles.
+
+Na função main, chamamos a função add diretamente usando o nome da classe MathUtils, seguido pelo operador de resolução de escopo ::. Isso nos permite acessar a função estática sem a necessidade de criar um objeto da classe MathUtils.
+
+Em seguida, armazenamos o resultado da chamada da função estática em uma variável result e a exibimos usando std::cout.
+
+Ao executar o código, você verá a saída:
+
+```cpp
+Result: 8
+```
+A função estática add foi chamada com sucesso e retornou a soma de 3 e 5, que é 8.
+
+As funções estáticas são úteis quando você deseja definir funcionalidades ou utilitários relacionados a uma classe, mas que não dependem de um estado específico do objeto. Elas podem ser chamadas diretamente através do nome da classe, sem a necessidade de criar objetos, proporcionando um acesso conveniente a essas funcionalidades.
