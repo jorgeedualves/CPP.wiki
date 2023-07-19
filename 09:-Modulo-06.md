@@ -175,3 +175,54 @@ Algumas características importantes do `reinterpret_cast` são:
 4. O `reinterpret_cast` não faz verificação de tempo de execução para garantir a validade da conversão. É responsabilidade do programador garantir que a conversão seja segura e não cause resultados indesejáveis.
 
 Devido à sua natureza perigosa e propensa a erros, é recomendado evitar o uso do `reinterpret_cast` sempre que possível. Em vez disso, é preferível usar outros tipos de cast mais seguros e semanticamente corretos, como `static_cast`, `dynamic_cast` ou `const_cast`. O `reinterpret_cast` deve ser usado apenas quando absolutamente necessário e com um entendimento claro das implicações e riscos envolvidos.
+
+
+***
+### uintptr_t
+
+é um tipo de dado inteiro não assinado definido no cabeçalho <cstdint> da biblioteca padrão do C++. Esse tipo é usado para representar um valor inteiro que pode conter um ponteiro convertido para inteiro.
+
+O tipo uintptr_t é garantido pela linguagem C++ ser capaz de armazenar o valor do ponteiro convertido em inteiro, sem perda de informações. Ele é utilizado quando há necessidade de trabalhar com ponteiros como valores numéricos, especialmente em contextos onde é necessário armazenar ou manipular ponteiros de forma genérica, sem depender do tipo específico de dados apontado.
+
+Um exemplo comum de uso do uintptr_t é na implementação de estruturas de dados de baixo nível, como manipulação de blocos de memória ou implementação de algoritmos de gerenciamento de memória personalizados.
+
+É importante ressaltar que o uintptr_t é um tipo de dado de tamanho fixo e pode variar de acordo com a arquitetura e o compilador utilizados. Ele é garantido pela linguagem C++ ser capaz de representar o tamanho de um ponteiro e realizar operações aritméticas sobre ele.
+
+A principal vantagem de usar uintptr_t é garantir a portabilidade e a consistência em situações em que ponteiros são convertidos em valores inteiros. No entanto, é preciso ter cuidado ao manipular valores uintptr_t, pois eles não possuem a segurança e a semântica de um ponteiro real, podendo levar a comportamentos indefinidos se utilizados de forma incorreta.
+
+Aqui está um exemplo de uso do **uintptr_t**:
+
+```cpp
+
+#include <iostream>
+#include <cstdint>
+
+int main() {
+    int value = 42;
+    int* ptr = &value;
+    
+    uintptr_t uintptr = reinterpret_cast<uintptr_t>(ptr);
+    
+    std::cout << "Value: " << value << std::endl;
+    std::cout << "Pointer: " << ptr << std::endl;
+    std::cout << "uintptr_t value: " << uintptr << std::endl;
+    
+    return 0;
+}
+
+```
+Neste exemplo, temos uma variável value que contém o valor 42. Em seguida, declaramos um ponteiro ptr que aponta para o endereço de value.
+
+Utilizamos reinterpret_cast<uintptr_t>(ptr) para converter o ponteiro ptr para o tipo uintptr_t. O reinterpret_cast é usado para converter o ponteiro para o tipo desejado, nesse caso, uintptr_t.
+
+Em seguida, imprimimos o valor original (value), o ponteiro (ptr) e o valor convertido para uintptr_t (uintptr) usando std::cout. Isso nos permitirá observar como o ponteiro é representado como um valor numérico.
+
+Ao executar o código, você verá a saída que mostra o valor original, o ponteiro e o valor convertido:
+
+```
+Value: 42
+Pointer: 0x7fff5fbff918
+uintptr_t value: 140734703021592
+```
+
+Observe que o valor do uintptr_t pode variar dependendo do sistema em que o código é executado. É importante lembrar que o uintptr_t é uma representação numérica do ponteiro e não deve ser usado indiscriminadamente para realizar operações de ponteiro ou para acessar o conteúdo apontado.
